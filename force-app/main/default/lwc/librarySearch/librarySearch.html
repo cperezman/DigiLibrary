@@ -1,0 +1,135 @@
+<template>
+  <lightning-card title="DigiLibrary" icon-name="standard:knowledge">
+    <div class="slds-is-relative slds-var-p-horizontal_medium">
+      <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+      </template>
+
+      <lightning-tabset>
+        <lightning-tab label="Borrow">
+          <!-- Search -->
+          <div class="slds-grid slds-var-m-vertical_small">
+            <lightning-input
+              class="slds-col slds-var-m-right_small"
+              type="search"
+              label="Search by title or author"
+              variant="label-hidden"
+              placeholder="Search by title or author..."
+              value={searchTerm}
+              onchange={handleSearchTermChange}
+              onkeyup={handleKeyUp}
+            ></lightning-input>
+            <lightning-button
+              class="slds-no-flex"
+              label="Search"
+              variant="brand"
+              disabled={isLoading}
+              onclick={handleSearch}
+            ></lightning-button>
+          </div>
+
+          <template lwc:if={showSearchHint}>
+            <p class="slds-align_absolute-center slds-text-color_weak">
+              Search for a title or an author to get started.
+            </p>
+          </template>
+          <template lwc:if={showNoResults}>
+            <p class="slds-align_absolute-center slds-text-color_weak">
+              No books found. Search with at least 2 letters or numbers.
+            </p>
+          </template>
+
+          <template lwc:if={hasBooks}>
+            <div class="slds-grid slds-wrap slds-gutters_small">
+              <!-- Results -->
+              <div
+                class="slds-col slds-size_1-of-1 slds-large-size_2-of-3 slds-var-m-bottom_small"
+              >
+                <lightning-datatable
+                  key-field="Id"
+                  data={books}
+                  columns={columns}
+                  hide-checkbox-column
+                  onrowaction={handleViewBook}
+                ></lightning-datatable>
+              </div>
+
+              <!-- Book details and loan request -->
+              <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                <section class="slds-box slds-box_small slds-theme_shade">
+                  <template lwc:if={selectedBook}>
+                    <div class="slds-media slds-var-m-bottom_small">
+                      <div class="slds-media__figure">
+                        <lightning-icon
+                          icon-name="standard:knowledge"
+                          alternative-text="Book"
+                        ></lightning-icon>
+                      </div>
+                      <div class="slds-media__body">
+                        <h2 class="slds-text-heading_small">
+                          {selectedBook.Title__c}
+                        </h2>
+                        <p class="slds-text-color_weak">
+                          {selectedBook.Author__c}
+                        </p>
+                      </div>
+                    </div>
+                    <lightning-badge
+                      class={selectedBook.badgeClass}
+                      label={selectedBook.availability}
+                    ></lightning-badge>
+
+                    <lightning-record-picker
+                      lwc:ref="borrowerPicker"
+                      class="slds-show slds-var-m-vertical_small"
+                      label="Borrower"
+                      placeholder="Search contacts..."
+                      object-api-name="Contact"
+                      onchange={handleBorrowerChange}
+                    ></lightning-record-picker>
+                    <lightning-button
+                      label="Request Loan"
+                      variant="brand"
+                      stretch
+                      disabled={isLoading}
+                      onclick={handleRequestLoan}
+                    ></lightning-button>
+                  </template>
+                  <template lwc:else>
+                    <p class="slds-align_absolute-center slds-text-color_weak">
+                      Select View Details to request a book.
+                    </p>
+                  </template>
+                </section>
+              </div>
+            </div>
+          </template>
+        </lightning-tab>
+
+        <lightning-tab label="Return">
+          <lightning-record-picker
+            class="slds-show slds-size_1-of-1 slds-large-size_1-of-3 slds-var-m-vertical_small"
+            label="Borrower"
+            placeholder="Search contacts..."
+            object-api-name="Contact"
+            onchange={handleReturnBorrowerChange}
+          ></lightning-record-picker>
+          <template lwc:if={hasLoans}>
+            <lightning-datatable
+              key-field="id"
+              data={loans}
+              columns={loanColumns}
+              hide-checkbox-column
+              onrowaction={handleReturnBook}
+            ></lightning-datatable>
+          </template>
+          <template lwc:if={showNoLoans}>
+            <p class="slds-align_absolute-center slds-text-color_weak">
+              This borrower has no books to return.
+            </p>
+          </template>
+        </lightning-tab>
+      </lightning-tabset>
+    </div>
+  </lightning-card>
+</template>
