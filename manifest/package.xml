@@ -1,36 +1,67 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>*</members>
+        <members>LibraryBookTriggerHandler</members>
+        <members>LibraryBookTriggerHandlerTest</members>
+        <members>LibraryConstants</members>
+        <members>LibraryController</members>
+        <members>LibraryControllerTest</members>
+        <members>LibrarySelector</members>
+        <members>LibrarySelectorTest</members>
+        <members>LibraryService</members>
+        <members>LibraryServiceTest</members>
+        <members>LibraryTestDataFactory</members>
+        <members>NoAvailableCopiesException</members>
         <name>ApexClass</name>
     </types>
     <types>
-        <members>*</members>
-        <name>ApexComponent</name>
-    </types>
-    <types>
-        <members>*</members>
-        <name>ApexPage</name>
-    </types>
-    <types>
-        <members>*</members>
-        <name>ApexTestSuite</name>
-    </types>
-    <types>
-        <members>*</members>
+        <members>LibraryBookTrigger</members>
         <name>ApexTrigger</name>
     </types>
     <types>
-        <members>*</members>
-        <name>AuraDefinitionBundle</name>
+        <members>DigiLibrary</members>
+        <name>CustomApplication</name>
     </types>
     <types>
-        <members>*</members>
+        <members>Library_Book_Loan__c.Book__c</members>
+        <members>Library_Book_Loan__c.Borrower__c</members>
+        <members>Library_Book_Loan__c.Loan_End_Date__c</members>
+        <members>Library_Book_Loan__c.Loan_Start_Date__c</members>
+        <members>Library_Book_Loan__c.Status__c</members>
+        <members>Library_Book__c.Author__c</members>
+        <members>Library_Book__c.Available_Copies__c</members>
+        <members>Library_Book__c.Title__c</members>
+        <members>Library_Book__c.Total_Copies__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Library_Book_Loan__c</members>
+        <members>Library_Book__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Library_Book_Loan__c</members>
+        <members>Library_Book__c</members>
+        <members>Library_Search</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>Library_Book_Loan__c-Library Book Loan Layout</members>
+        <members>Library_Book__c-Library Book Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>librarySearch</members>
         <name>LightningComponentBundle</name>
     </types>
     <types>
-        <members>*</members>
-        <name>StaticResource</name>
+        <members>Library_Book_Loan__c.All</members>
+        <members>Library_Book__c.All</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>Library_Book_Access</members>
+        <name>PermissionSet</name>
     </types>
     <version>68.0</version>
 </Package>
